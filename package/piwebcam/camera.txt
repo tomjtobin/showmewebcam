@@ -1,10 +1,16 @@
-# Default Show-me webcam camera settings
+# Default Show-me webcam camera settings (tuned for greenscreen)
 #
 # Use v4l2-ctl -L or have a look at camera.txt.example
 # to view all possible settings
 
+auto_exposure=0
+exposure_metering_mode=1
+iso_sensitivity_auto=1
+white_balance_auto_preset=6
+power_line_frequency=2
 auto_exposure_bias=12
-contrast=-2
-saturation=5
+brightness=52
+contrast=0
+saturation=4
 video_bitrate=25000000
 sharpness=20

@@ -1,4 +1,5 @@
 output
 /camera.txt
+/bg.jpg
 configs/*_defconfig
 board/linux.config

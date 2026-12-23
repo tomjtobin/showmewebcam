@@ -90,6 +90,24 @@ __EOF__
 			cat "$BR2_EXTERNAL_PICAM_PATH/camera.txt" >> "${BINARIES_DIR}/camera.txt"
 		fi
 
+		# Add default greenscreen.txt and bg.jpg if present
+		cat << __EOF__ > "${BINARIES_DIR}/greenscreen.txt"
+# Show-me webcam greenscreen settings
+enabled=0
+autokey=1
+bg_path=/boot/bg.jpg
+key_u=75
+key_v=60
+tol_lo=20
+tol_hi=38
+spill=50
+choke=1
+blur=1
+__EOF__
+		if [ -f "$BR2_EXTERNAL_PICAM_PATH/bg.jpg" ]; then
+			cp "$BR2_EXTERNAL_PICAM_PATH/bg.jpg" "${BINARIES_DIR}/bg.jpg"
+		fi
+
 		# Add default enable-serial-debug file
 		cat << __EOF__ >> "${BINARIES_DIR}/enable-serial-debug"
 # This file signifies that you want to enable the serial debug console
@@ -116,11 +134,17 @@ ROOTPATH_TMP="$(mktemp -d)"
 
 rm -rf "${GENIMAGE_TMP}"
 
+GENIMAGE_CFG_EFFECTIVE="${GENIMAGE_CFG}"
+if [ ! -f "${BINARIES_DIR}/bg.jpg" ] && grep -q '"bg.jpg"' "${GENIMAGE_CFG}"; then
+	GENIMAGE_CFG_EFFECTIVE="${ROOTPATH_TMP}/genimage.cfg"
+	grep -v '"bg.jpg"' "${GENIMAGE_CFG}" > "${GENIMAGE_CFG_EFFECTIVE}"
+fi
+
 genimage \
 	--rootpath "${ROOTPATH_TMP}"   \
 	--tmppath "${GENIMAGE_TMP}"    \
 	--inputpath "${BINARIES_DIR}"  \
 	--outputpath "${BINARIES_DIR}" \
-	--config "${GENIMAGE_CFG}"
+	--config "${GENIMAGE_CFG_EFFECTIVE}"
 
 exit $?

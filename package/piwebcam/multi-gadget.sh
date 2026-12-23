@@ -57,14 +57,14 @@ config_frame () {
 
   echo "$WIDTH"                    > "$FRAMEDIR"/wWidth
   echo "$HEIGHT"                   > "$FRAMEDIR"/wHeight
-  echo 333333                      > "$FRAMEDIR"/dwDefaultFrameInterval
+  echo 666666                      > "$FRAMEDIR"/dwDefaultFrameInterval
   echo $((WIDTH * HEIGHT * 80))    > "$FRAMEDIR"/dwMinBitRate
   echo $((WIDTH * HEIGHT * 160))   > "$FRAMEDIR"/dwMaxBitRate
   echo $((WIDTH * HEIGHT * 2))     > "$FRAMEDIR"/dwMaxVideoFrameBufferSize
   cat <<EOF > "$FRAMEDIR"/dwFrameInterval
-333333
-400000
 666666
+400000
+333333
 EOF
 }
 
